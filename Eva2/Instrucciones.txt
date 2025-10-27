@@ -1,0 +1,195 @@
+================================================================================
+🏥 FARMASALUD CHILE - INSTRUCCIONES RÁPIDAS DE INSTALACIÓN Y USO
+================================================================================
+
+AUTOR: Benjamin Canales
+FECHA: Octubre 2025
+PROYECTO: Agente Inteligente para Farmacéutica
+
+================================================================================
+📋 ESTRUCTURA DE CARPETAS REQUERIDA
+================================================================================
+
+Eva2/
+├── codigo/                    
+│   ├── agente_farmasalud.py
+│   ├── app_streamlit.py
+│   ├── crear_vectorstore.py
+│   └── tools_farmasalud.py
+├── Base_De_Datos/            
+│   ├── medicamentos.md       
+│   ├── recomendaciones.md    
+│   └── politicas.md         
+├── .env                      
+├── .gitignore               
+├── requirements.txt          
+└── README.md                 
+
+================================================================================
+⚡ INSTALACIÓN RÁPIDA (PASO A PASO)
+================================================================================
+
+1. Abrir terminal en la carpeta Eva2
+
+2. Crear entorno virtual:
+   python -m venv venv
+
+3. Activar entorno virtual:
+   Windows:     .\venv\Scripts\activate
+   Mac/Linux:   source venv/bin/activate
+
+4. Instalar dependencias:
+   pip install -r requirements.txt
+
+5. Crear archivo .env en la raíz con este contenido:
+   
+   OPENAI_BASE_URL="https://models.inference.ai.azure.com"
+   OPENAI_EMBEDDINGS_URL="https://models.github.ai/inference"
+   GITHUB_TOKEN=""
+
+6. Crear el vector store (EJECUTAR SOLO UNA VEZ):
+   python codigo/crear_vectorstore.py
+
+   Salida esperada:
+   ✅ 3 documentos cargados
+   ✅ [N] chunks creados
+   ✅ Embeddings generados: ([N], 1536)
+   ✅ Índice FAISS creado
+   ✅ Vector store guardado
+
+================================================================================
+🚀 MODOS DE EJECUCIÓN
+================================================================================
+
+OPCIÓN 1: Interfaz de Consola (CLI)
+------------------------------------
+python codigo/agente_farmasalud.py
+
+Comandos disponibles:
+- Escribe tu pregunta normalmente
+- "salir" o "exit" → Terminar
+- "limpiar" o "clear" → Borrar memoria
+- "historial" → Ver conversación
+
+
+OPCIÓN 2: Interfaz Web (Streamlit) ⭐ RECOMENDADO
+-------------------------------------------------
+streamlit run codigo/app_streamlit.py
+
+Se abrirá automáticamente en: http://localhost:8501
+
+Características:
+- Interfaz visual atractiva
+- Botones con preguntas de ejemplo
+- Panel de control con estadísticas
+- Fácil de usar y presentar
+
+================================================================================
+💡 EJEMPLOS DE PREGUNTAS PARA PROBAR
+================================================================================
+
+Consultas de medicamentos:
+---------------------------
+- ¿Qué puedo tomar para el dolor de cabeza?
+- ¿Qué medicamento recomiendas para la gripe?
+- ¿Tienen paracetamol? ¿Cuánto cuesta?
+- ¿Qué es el ibuprofeno y para qué sirve?
+
+Cálculos de precios:
+--------------------
+- Calcula 20% de descuento en $8990
+- ¿Cuánto es el total de $5990 más $3490?
+- Si un medicamento cuesta $18990 y tiene 60 comprimidos, ¿cuánto cuesta cada uno?
+
+Políticas y procedimientos:
+---------------------------
+- ¿Necesito receta para comprar antibióticos?
+- ¿Cuál es la política de devoluciones?
+- ¿Qué descuentos tienen para adultos mayores?
+- ¿Hacen delivery?
+
+Recomendaciones según síntomas:
+--------------------------------
+- Tengo acidez estomacal, ¿qué me recomiendas?
+- ¿Qué puedo tomar para la alergia?
+- Tengo fiebre de 38°C, ¿qué hago?
+
+================================================================================
+🔧 SOLUCIÓN DE PROBLEMAS COMUNES
+================================================================================
+
+PROBLEMA 1: "ModuleNotFoundError: No module named 'X'"
+SOLUCIÓN: 
+  pip install -r requirements.txt
+  (asegúrate de tener el entorno virtual activado)
+
+PROBLEMA 2: "Vector store no encontrado"
+SOLUCIÓN:
+  python codigo/crear_vectorstore.py
+  (debes ejecutar este script primero)
+
+PROBLEMA 3: "Error de autenticación" o "Token inválido"
+SOLUCIÓN:
+  - Verifica que el archivo .env existe en la raíz
+  - Verifica que el GITHUB_TOKEN es correcto
+  - El token de Benjamin es: 
+PROBLEMA 4: "ImportError: cannot import name 'X' from 'tools_farmasalud'"
+SOLUCIÓN:
+  - Verifica que todos los archivos .py están en la carpeta codigo/
+  - Asegúrate de ejecutar desde la carpeta raíz (Eva2/)
+
+PROBLEMA 5: Error al crear vectorstore "No se encontraron archivos .md"
+SOLUCIÓN:
+  - Verifica que los 3 archivos .md están en Base_De_Datos/
+  - Los archivos deben ser: medicamentos.md, recomendaciones.md, politicas.md
+
+================================================================================
+📝 NOTAS IMPORTANTES
+================================================================================
+
+1. El archivo .env NO debe subirse a GitHub (está en .gitignore)
+
+2. La carpeta vectorstore_faiss/ se genera automáticamente y tampoco se sube
+
+3. Si modificas los archivos .md, debes regenerar el vector store:
+   python codigo/crear_vectorstore.py
+
+4. Para presentar al profesor, usa la interfaz Streamlit (más visual)
+
+5. El token de benjamin ya está incluido, no necesitas generar uno nuevo
+
+6. ADVERTENCIA ÉTICA: Este agente proporciona información general.
+   SIEMPRE recomienda consultar a un médico profesional.
+
+================================================================================
+✅ CHECKLIST ANTES DE ENTREGAR
+================================================================================
+
+[ ] Todos los archivos .py están en codigo/
+[ ] Los 3 archivos .md están en Base_De_Datos/
+[ ] El archivo .env existe con el token correcto
+[ ] El vector store se creó exitosamente
+[ ] La interfaz CLI funciona sin errores
+[ ] La interfaz Streamlit funciona sin errores
+[ ] Probé al menos 5 preguntas diferentes
+[ ] README.md está completo con documentación
+[ ] El proyecto está en GitHub (sin .env ni vectorstore)
+
+================================================================================
+🎓 PARA LA PRESENTACIÓN
+================================================================================
+
+1. Ejecuta: streamlit run codigo/app_streamlit.py
+
+2. Muestra estos casos de uso:
+   a) Consulta de medicamento (muestra el RAG funcionando)
+   b) Cálculo de descuento (muestra la calculadora)
+   c) Pregunta de política (muestra recuperación de información)
+   d) Pregunta de seguimiento (muestra la memoria funcionando)
+
+3. Explica la arquitectura usando el diagrama del README.md
+
+4. Menciona los 4 indicadores de logro y dónde se cumplen
+
+
+================================================================================
